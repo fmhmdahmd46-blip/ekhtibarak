@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>اختبارك | Ekhtibarak</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ff;--card:#fff;--ink:#1e1b4b;--mut:#6b7280;--blue:#2563eb;--pur:#7c3aed;--line:#e0e0f5;--ok:#16a34a;--bad:#dc2626;--gold:#f5b301}
+@media(prefers-color-scheme:dark){:root{--bg:#12102b;--card:#1d1a42;--ink:#f1f0ff;--mut:#a5a3c7;--line:#33305f}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,var(--blue),var(--pur));color:#fff;border-radius:24px;padding:22px 18px;text-align:center;position:relative}
+.hero img{width:64px;height:64px;border-radius:16px}
+.hero h1{margin:6px 0 2px;font-size:32px;font-weight:900}
+.hero p{margin:0;opacity:.9;font-size:14px}
+.badge{display:none;position:absolute;top:12px;left:12px;background:linear-gradient(135deg,#ffd75e,var(--gold));color:#4a3300;font-weight:900;font-size:12px;padding:5px 11px;border-radius:99px}
+.prem .badge{display:block}
+.prem .ad,.prem .adbox{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.card h2{margin:0 0 10px;font-size:17px}
+.screen{display:none}.screen.on{display:block}
+.ad{margin-top:12px;min-height:90px;border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:13px;padding:8px}
+input[type=text],input[type=password]{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;direction:ltr;text-align:left}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+button{font:inherit;border:0;border-radius:14px;padding:12px 14px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--blue),var(--pur))}
+button.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+button.wa{background:#25a244}
+button:disabled{opacity:.45;cursor:not-allowed}
+.big{width:100%;font-size:18px;padding:15px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:9px 14px;border-radius:99px;font-size:14px}
+.chip.on{background:linear-gradient(135deg,var(--blue),var(--pur));color:#fff;border-color:transparent}
+.lbl{font-weight:700;font-size:14px;margin:12px 0 6px}
+.file{display:block;border:2px dashed var(--pur);border-radius:16px;padding:20px;text-align:center;cursor:pointer;font-weight:700}
+.file input{display:none}
+.small{font-size:13px;color:var(--mut);margin:6px 0 0}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pur));transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);margin-top:8px;font-weight:400}
+.opt.on{border-color:var(--pur);background:rgba(124,58,237,.14)}
+.q{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 10px}
+.count{font-size:64px;font-weight:900;text-align:center;color:var(--pur);line-height:1}
+.score{font-size:68px;font-weight:900;text-align:center;background:linear-gradient(135deg,var(--blue),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rev{border-right:5px solid var(--ok);padding:8px 12px;margin-top:10px;background:var(--bg);border-radius:10px;font-size:14px;line-height:1.8}
+.rev.x{border-color:var(--bad)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;display:none;z-index:9;max-width:90%}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block;color:#000;background:#fff;padding:10px}#print h1,#print h3{margin:6px 0}#print .pq{margin:12px 0;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+<div class="hero">
+  <span class="badge">👑 بريميوم</span>
+  <img src="icon.svg" alt="">
+  <h1>اختبارك</h1>
+  <p>ارفع ملزمتك PDF وخلّينا نختبرك فيها</p>
+</div>
+
+<!-- ============ إعلان دائم فوق ============ -->
+<div class="ad" id="adTop">
+  <!-- الصق هنا كود إعلان Coinzilla (مكان الإعلان العلوي) -->
+  مكان إعلان حلال Coinzilla (أعلى)
+</div>
+
+<!-- ============ الشاشة الرئيسية ============ -->
+<section class="screen on" id="home">
+  <div class="card">
+    <h2>1) مفتاح Gemini API</h2>
+    <input type="password" id="key" placeholder="الصق الـ API Key هنا" autocomplete="off">
+    <p class="small">يتحفظ في متصفحك فقط. لو ما عندك مفتاح: aistudio.google.com/apikey</p>
+  </div>
+
+  <div class="card">
+    <h2>2) ارفع ملف PDF</h2>
+    <label class="file"><input type="file" id="pdf" accept="application/pdf">📄 اضغط لاختيار الملف<div class="small" id="pdfSt">لم يتم اختيار ملف</div></label>
+  </div>
+
+  <div class="card">
+    <h2>3) خيارات الاختبار</h2>
+    <div class="lbl">عدد الأسئلة</div><div class="chips" id="o_n"></div>
+    <div class="lbl">نوع الأسئلة</div><div class="chips" id="o_type"></div>
+    <div class="lbl">مستوى الصعوبة</div><div class="chips" id="o_lvl"></div>
+    <div class="lbl">مدة الاختبار</div><div class="chips" id="o_time"></div>
+    <div class="lbl">طريقة الاختبار</div><div class="chips" id="o_mode"></div>
+    <button class="big" id="startBtn">ابدأ ▶</button>
+  </div>
+
+  <div class="card">
+    <h2>👑 عندك كود بريميوم؟</h2>
+    <div class="row"><input type="text" id="vip" placeholder="EKHTIBARAK-VIP-..."><button id="vipBtn" style="flex:0 0 auto">تفعيل</button></div>
+    <p class="small" id="premSt"></p>
+  </div>
+
+  <div class="card">
+    <h2>🎁 ادعُ أصحابك واكسب بريميوم يوم كامل</h2>
+    <p class="small" style="margin:0 0 8px">كل <b id="rNeed"></b> أصحاب جداد يدخلوا برابطك = يوم بريميوم بدون إعلانات.</p>
+    <div class="bar"><i id="rBar"></i></div>
+    <p style="margin:8px 0 0">جبت <b id="rCnt">0</b> — باقي <b id="rLeft">3</b> للمكافأة الجاية</p>
+    <div class="lbl">كود الإحالة بتاعك: <b id="myCode" style="direction:ltr;display:inline-block"></b></div>
+    <input type="text" id="myLink" readonly>
+    <div class="row"><button class="sec" id="copyBtn">نسخ الرابط</button><button class="wa" id="waBtn">واتساب 💬</button></div>
+    <div class="lbl">أنت جيت عن طريق صديق؟</div>
+    <p class="small" id="tokBox" style="margin-top:0"></p>
+    <div class="lbl">دخّل رمز تأكيد من صديق دخل برابطك</div>
+    <div class="row"><input type="text" id="tokIn" placeholder="رمز التأكيد (12 حرف)"><button id="tokBtn" style="flex:0 0 auto">إضافة</button></div>
+  </div>
+</section>
+
+<!-- ============ شاشة الإعلان قبل الاختبار ============ -->
+<section class="screen" id="adScr">
+  <div class="card" style="text-align:center">
+    <div class="adbox">
+      <h2>إعلان قبل البداية</h2>
+      <div class="count" id="cd">15</div>
+      <p class="small">ثواني وبنبدأ...</p>
+      <div class="ad" id="adBig" style="min-height:250px">
+        <!-- الصق هنا كود إعلان Coinzilla (مكان إعلان شاشة ما قبل الاختبار) -->
+        مكان إعلان حلال Coinzilla (شاشة الانتظار)
+      </div>
+    </div>
+    <p class="small" id="genSt" style="margin-top:12px">جاري تجهيز الأسئلة...</p>
+    <button class="big" id="goBtn" disabled>ابدأ الاختبار</button>
+    <button class="sec big" id="adBack" style="display:none">رجوع</button>
+  </div>
+</section>
+
+<!-- ============ شاشة الاختبار ============ -->
+<section class="screen" id="quiz">
+  <div class="card">
+    <div class="top"><span id="qNo"></span><span id="tm"></span></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <div class="q" id="qTxt"></div>
+    <div id="qOpts"></div>
+    <button class="big" id="nextBtn" disabled>التالي</button>
+  </div>
+</section>
+
+<!-- ============ شاشة النتيجة ============ -->
+<section class="screen" id="res">
+  <div class="card">
+    <div class="score" id="sc"></div>
+    <p style="text-align:center;margin:0" id="scTxt"></p>
+    <div class="row"><button id="dl2">تحميل PDF 📥</button></div>
+    <div class="row"><button class="sec" id="again">إعادة نفس الاختبار</button><button class="sec" id="newQ">اختبار جديد</button></div>
+  </div>
+  <div id="review"></div>
+</section>
+
+<!-- ============ شاشة تحميل PDF ============ -->
+<section class="screen" id="pdfDone">
+  <div class="card" style="text-align:center">
+    <h2>اختبارك جاهز ✅</h2>
+    <p class="small">اضغط تحميل، وبعدها اختار "حفظ كـ PDF" أو اطبعه.</p>
+    <button class="big" id="dl1">تحميل الاختبار PDF 📥</button>
+    <button class="sec big" id="newQ2">اختبار جديد</button>
+  </div>
+</section>
+
+<!-- ============ إعلان دائم تحت ============ -->
+<div class="ad" id="adBot">
+  <!-- الصق هنا كود إعلان Coinzilla (مكان الإعلان السفلي) -->
+  مكان إعلان حلال Coinzilla (أسفل)
+</div>
+<p class="small" style="text-align:center;margin:14px 0">اختبارك © 2026</p>
+</div>
+
+<div id="print"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* ===================== الإعدادات (غيّر من هنا) ===================== */
+const CONFIG = {
+  PREMIUM_CODE: "EKHTIBARAK-VIP-2026",   // <<<< غيّر كود البريميوم هنا
+  MODEL: "gemini-1.5-flash",             // موديل Gemini
+  FALLBACK_MODEL: "gemini-2.5-flash",    // يُستخدم تلقائياً لو الأول ما اشتغل
+  REFERRALS_NEEDED: 3,                   // عدد الإحالات للمكافأة
+  REFERRAL_HOURS: 24,                    // مدة البريميوم المجاني بالساعات
+  AD_SECONDS: 15,                        // مدة عداد الإعلان
+  SHARE_BASE: ""                         // اتركه فاضي = رابط الموقع نفسه
+};
+/* ==================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast = m => { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 2800); };
+const show = id => { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); scrollTo(0, 0); };
+
+/* ---------- الحالة المحفوظة ---------- */
+let S = {}; try { S = JSON.parse(localStorage.getItem("ekh") || "{}") || {}; } catch (e) {}
+const AL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+S.uid = S.uid || Array.from({length: 6}, () => AL[Math.floor(Math.random() * 32)]).join("");
+S.friends = S.friends || []; S.until = S.until || 0; S.granted = S.granted || 0;
+const save = () => { try { localStorage.setItem("ekh", JSON.stringify(S)); } catch (e) {} };
+const refP = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().slice(0, 6);
+if (refP && !S.refBy && refP !== S.uid) S.refBy = refP;
+save();
+const isPrem = () => !!S.vip || S.until > Date.now();
+
+/* ---------- الخيارات ---------- */
+const opts = {n: 10, type: "mixed", lvl: "medium", time: 10, mode: "live"};
+const CH = {
+  n: [[5,"5"],[10,"10"],[15,"15"],[20,"20"]],
+  type: [["mcq","اختيار من متعدد"],["tf","صح وخطأ"],["fill","أكمل الفراغ"],["mixed","متنوعة"]],
+  lvl: [["easy","سهل"],["medium","متوسط"],["hard","صعب"]],
+  time: [[5,"5 دقائق"],[10,"10 دقائق"],[15,"15 دقيقة"],[0,"بدون وقت"]],
+  mode: [["live","اختبار فوري في التطبيق"],["pdf","تحميل PDF فقط"]]
+};
+Object.keys(CH).forEach(k => {
+  const box = $("o_" + k);
+  CH[k].forEach(([v, t]) => {
+    const b = document.createElement("button"); b.className = "chip" + (opts[k] === v ? " on" : ""); b.textContent = t;
+    b.onclick = () => { opts[k] = v; box.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); b.classList.add("on"); };
+    box.appendChild(b);
+  });
+});
+
+/* ---------- الشاشة الرئيسية: مفتاح، بريميوم، إحالات ---------- */
+$("key").value = S.key || "";
+$("key").onchange = () => { S.key = $("key").value.trim(); save(); toast("تم حفظ المفتاح ✅"); };
+
+function render() {
+  const p = isPrem();
+  document.body.classList.toggle("prem", p);
+  document.getElementById("app").classList.toggle("prem", p);
+  $("premSt").textContent = S.vip ? "بريميوم دائم مفعّل 👑 — لا إعلانات." : S.until > Date.now() ? "بريميوم مؤقت لحد: " + new Date(S.until).toLocaleString("ar") : "";
+  const c = S.friends.length, N = CONFIG.REFERRALS_NEEDED;
+  $("rNeed").textContent = N; $("rCnt").textContent = c; $("rLeft").textContent = N - (c % N);
+  $("rBar").style.width = ((c % N) / N * 100) + "%";
+  $("myCode").textContent = S.uid;
+  $("myLink").value = shareLink();
+  $("tokBox").innerHTML = S.refBy ? "رمز التأكيد بتاعك (ابعتو لصاحبك): <b style='direction:ltr;display:inline-block;user-select:all'>" + S.refBy + S.uid + "</b>" : "لو دخلت برابط صديق، بيظهر هنا رمز تأكيد ترسلو ليهو.";
+}
+const shareLink = () => (CONFIG.SHARE_BASE || (location.origin + location.pathname)) + "?ref=" + S.uid;
+$("vipBtn").onclick = () => {
+  if ($("vip").value.trim().toUpperCase() === CONFIG.PREMIUM_CODE.toUpperCase()) { S.vip = true; save(); render(); toast("تم تفعيل البريميوم 👑"); }
+  else toast("الكود غلط ❌");
+};
+$("copyBtn").onclick = async () => { try { await navigator.clipboard.writeText(shareLink()); toast("تم نسخ الرابط ✅"); } catch (e) { $("myLink").select(); toast("انسخ الرابط يدوياً"); } };
+$("waBtn").onclick = () => open("https://wa.me/?text=" + encodeURIComponent("جرّب تطبيق اختبارك 📚 يحوّل أي ملزمة PDF لاختبار! ادخل من رابطي:\n" + shareLink()), "_blank");
+$("tokBtn").onclick = () => {
+  const t = $("tokIn").value.trim().toUpperCase(), f = t.slice(6);
+  if (t.length !== 12 || t.slice(0, 6) !== S.uid) return toast("الرمز غير صحيح ❌");
+  if (f === S.uid || S.friends.includes(f)) return toast("الرمز مستخدم أو غير صالح");
+  S.friends.push(f);
+  const need = Math.floor(S.friends.length / CONFIG.REFERRALS_NEEDED);
+  if (need > S.granted) { S.until = Math.max(Date.now(), S.until) + (need - S.granted) * CONFIG.REFERRAL_HOURS * 3600e3; S.granted = need; toast("مبروك! بريميوم يوم كامل 🎉"); }
+  else toast("تمت الإضافة ✅");
+  save(); $("tokIn").value = ""; render();
+};
+render();
+
+/* ---------- قراءة PDF ---------- */
+let pdfText = "";
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+$("pdf").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("pdfSt").textContent = "جاري قراءة الملف..."; pdfText = "";
+  try {
+    const d = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
+    for (let i = 1; i <= d.numPages && pdfText.length < 40000; i++) {
+      const pg = await d.getPage(i);
+      pdfText += (await pg.getTextContent()).items.map(x => x.str).join(" ") + "\n";
+    }
+    pdfText = pdfText.trim();
+    $("pdfSt").textContent = pdfText.length > 50 ? "✅ " + f.name + " (" + d.numPages + " صفحة)" : "⚠️ الملف ما فيه نص (ممكن يكون صور)";
+  } catch (err) { $("pdfSt").textContent = "❌ تعذّرت قراءة الملف"; }
+};
+
+/* ---------- توليد الأسئلة بـ Gemini ---------- */
+let exam = null;
+async function callGemini(model, prompt) {
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(S.key), {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({contents: [{parts: [{text: prompt}]}], generationConfig: {responseMimeType: "application/json", temperature: 0.4}})
+  });
+  const j = await r.json();
+  if (!r.ok) { const e = new Error(j.error?.message || "خطأ " + r.status); e.status = r.status; throw e; }
+  return j.candidates[0].content.parts[0].text;
+}
+async function generate() {
+  const types = {mcq: "اختيار من متعدد فقط", tf: "صح وخطأ فقط", fill: "أكمل الفراغ فقط", mixed: "متنوعة (اختيار من متعدد وصح وخطأ وأكمل الفراغ)"};
+  const lv = {easy: "سهل", medium: "متوسط", hard: "صعب"};
+  const prompt = `أنت مدرّس خبير. اعتمد فقط على النص التالي واصنع ${opts.n} سؤالاً. النوع: ${types[opts.type]}. الصعوبة: ${lv[opts.lvl]}. اكتب بنفس لغة النص.
+أرجع JSON فقط (مصفوفة) بدون أي نص آخر. كل عنصر:
+{"type":"mcq"|"tf"|"fill","q":"نص السؤال","options":["أ","ب","ج","د"] (فقط لـ mcq),"answer": (mcq: رقم الخيار الصحيح من 0 إلى 3 | tf: true أو false | fill: الكلمة الصحيحة),"explanation":"شرح قصير للإجابة"}
+في أسئلة أكمل الفراغ ضع ____ مكان الكلمة الناقصة.
+النص:
+"""${pdfText.slice(0, 30000)}"""`;
+  let txt;
+  try { txt = await callGemini(CONFIG.MODEL, prompt); }
+  catch (e) { if (e.status === 404 || e.status === 400) txt = await callGemini(CONFIG.FALLBACK_MODEL, prompt); else throw e; }
+  txt = txt.replace(/```json|```/g, "").trim();
+  let arr = JSON.parse(txt); if (!Array.isArray(arr)) arr = arr.questions || [];
+  arr = arr.filter(x => x && x.q).slice(0, opts.n);
+  if (!arr.length) throw new Error("ما طلعت أسئلة");
+  return arr;
+}
+
+/* ---------- شاشة الإعلان + البدء ---------- */
+let adLeft = 0, adTimer = null;
+$("startBtn").onclick = () => {
+  if (!S.key) return toast("دخّل الـ API Key أولاً");
+  if (pdfText.length < 50) return toast("ارفع ملف PDF فيه نص أولاً");
+  exam = null; show("adScr");
+  $("adBack").style.display = "none"; $("goBtn").style.display = "";
+  $("genSt").textContent = "جاري تجهيز الأسئلة...";
+  adLeft = isPrem() ? 0 : CONFIG.AD_SECONDS; $("cd").textContent = adLeft;
+  clearInterval(adTimer);
+  adTimer = setInterval(() => { if (adLeft > 0) adLeft--; $("cd").textContent = adLeft; if (adLeft <= 0) clearInterval(adTimer); upd(); }, 1000);
+  upd();
+  generate().then(a => { exam = a; $("genSt").textContent = "الأسئلة جاهزة ✅"; upd(); })
+    .catch(e => { clearInterval(adTimer); $("genSt").textContent = "❌ " + (e.message || "حدث خطأ") + " — تأكد من المفتاح والإنترنت."; $("goBtn").style.display = "none"; $("adBack").style.display = ""; });
+};
+$("adBack").onclick = () => show("home");
+function upd() {
+  const b = $("goBtn"); b.disabled = !(adLeft <= 0 && exam);
+  b.textContent = adLeft > 0 ? "انتظر " + adLeft + " ثانية..." : !exam ? "جاري التجهيز..." : opts.mode === "pdf" ? "تحميل الاختبار PDF" : "ابدأ الاختبار";
+}
+$("goBtn").onclick = () => { if (opts.mode === "pdf") { show("pdfDone"); printExam(false); } else runQuiz(); };
+
+/* ---------- الاختبار ---------- */
+let cur = 0, ans = [], left = 0, qt = null;
+const tfVal = q => q.answer === true || q.answer === "صح" || q.answer === "true";
+const mcqIdx = q => { let a = q.answer; if (typeof a === "number") return a; if (/^\d+$/.test(a)) return +a; return Math.max(0, (q.options || []).indexOf(a)); };
+const norm = s => String(s ?? "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim().toLowerCase();
+function correct(i) {
+  const q = exam[i], a = ans[i]; if (a === undefined || a === "") return false;
+  if (q.type === "mcq") return a === mcqIdx(q);
+  if (q.type === "tf") return (a === 0) === tfVal(q);
+  const x = norm(a), y = norm(q.answer); return !!x && (x === y || y.includes(x) && x.length > 2 || x.includes(y));
+}
+function runQuiz() {
+  cur = 0; ans = []; show("quiz"); clearInterval(qt);
+  if (opts.time > 0) { left = opts.time * 60; tick(); qt = setInterval(() => { left--; tick(); if (left <= 0) finish(); }, 1000); } else $("tm").textContent = "⏳ بدون وقت";
+  showQ();
+}
+const tick = () => { $("tm").textContent = "⏱ " + String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); };
+function showQ() {
+  const q = exam[cur];
+  $("qNo").textContent = "سؤال " + (cur + 1) + " من " + exam.length;
+  $("qBar").style.width = (cur / exam.length * 100) + "%";
+  $("qTxt").textContent = q.q;
+  const box = $("qOpts"); box.innerHTML = ""; $("nextBtn").disabled = true;
+  $("nextBtn").textContent = cur === exam.length - 1 ? "إنهاء الاختبار" : "التالي";
+  if (q.type === "fill") {
+    const i = document.createElement("input"); i.type = "text"; i.placeholder = "اكتب إجابتك"; i.style.direction = "rtl"; i.style.textAlign = "right";
+    i.oninput = () => { ans[cur] = i.value; $("nextBtn").disabled = !i.value.trim(); };
+    box.appendChild(i);
+  } else {
+    (q.type === "tf" ? ["صح", "خطأ"] : q.options || []).forEach((t, k) => {
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = t;
+      b.onclick = () => { ans[cur] = k; box.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on"); $("nextBtn").disabled = false; };
+      box.appendChild(b);
+    });
+  }
+}
+$("nextBtn").onclick = () => { if (cur < exam.length - 1) { cur++; showQ(); } else finish(); };
+
+function ansText(q, a) {
+  if (a === undefined || a === "") return "بدون إجابة";
+  return q.type === "mcq" ? (q.options || [])[a] : q.type === "tf" ? (a === 0 ? "صح" : "خطأ") : a;
+}
+function rightText(q) { return q.type === "mcq" ? (q.options || [])[mcqIdx(q)] : q.type === "tf" ? (tfVal(q) ? "صح" : "خطأ") : q.answer; }
+function finish() {
+  clearInterval(qt);
+  const ok = exam.filter((_, i) => correct(i)).length, sc = Math.round(ok / exam.length * 100);
+  $("sc").textContent = sc + " / 100";
+  $("scTxt").textContent = "أجبت صح على " + ok + " من " + exam.length + (sc >= 80 ? " — ممتاز 🌟" : sc >= 50 ? " — كويس 👍" : " — حاول تاني 💪");
+  $("review").innerHTML = exam.map((q, i) => {
+    const c = correct(i);
+    return `<div class="card"><b>${i + 1}. ${esc(q.q)}</b><div class="rev ${c ? "" : "x"}">${c ? "✅ إجابتك صحيحة" : "❌ إجابتك: " + esc(ansText(q, ans[i]))}<br>الإجابة الصحيحة: <b>${esc(rightText(q))}</b><br>الشرح: ${esc(q.explanation)}</div></div>`;
+  }).join("");
+  show("res");
+}
+
+/* ---------- تحميل PDF (طباعة → حفظ كـ PDF) ---------- */
+function printExam(withKey) {
+  const p = $("print");
+  p.innerHTML = `<h1 style="text-align:center">اختبارك — ${exam.length} سؤال</h1><p>الاسم: ____________________ &nbsp; التاريخ: ____________</p>` +
+    exam.map((q, i) => `<div class="pq"><b>${i + 1}. ${esc(q.q)}</b>` +
+      (q.type === "mcq" ? "<div>" + (q.options || []).map((o, k) => "☐ " + "أبجد"[k] + ") " + esc(o)).join("&nbsp;&nbsp; ") + "</div>" : q.type === "tf" ? "<div>☐ صح &nbsp;&nbsp; ☐ خطأ</div>" : "<div>الإجابة: ______________________</div>") + "</div>").join("") +
+    `<div style="page-break-before:always"><h1>مفتاح الإجابات</h1>` +
+    exam.map((q, i) => `<div class="pq"><b>${i + 1}.</b> ${esc(rightText(q))}<br><small>${esc(q.explanation)}</small></div>`).join("") + "</div>";
+  setTimeout(() => print(), 250);
+}
+$("dl1").onclick = () => printExam(true);
+$("dl2").onclick = () => printExam(true);
+$("again").onclick = () => runQuiz();
+const goHome = () => { exam = null; show("home"); render(); };
+$("newQ").onclick = goHome; $("newQ2").onclick = goHome;
+
+/* ---------- تثبيت التطبيق ---------- */
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
